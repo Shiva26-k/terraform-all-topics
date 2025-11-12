@@ -1,0 +1,62 @@
+
+
+####        ----------Example for set ---------------
+
+
+
+provider "google" {
+    project = "project-a-467112"
+    region = "us-central1"
+  
+ }
+
+# resource "google_compute_instance" "tf_vm" {
+#   for_each = toset(["dev-vm" , "test-vm" ,"stage-vm"])
+#     name = each.key
+#     zone = "us-central1-a"
+#     machine_type = "e2-medium"
+#     boot_disk {
+#       initialize_params {
+#         image = "debian-cloud/debian-12"
+#       }
+#     }
+#     network_interface {
+#       network = "default"
+#       access_config {
+        
+#       }
+#     }
+  
+# }
+
+
+
+### ----------------by usig varibale for each example------------------------------
+
+variable "list_vm" {
+    type = list(string)
+    default = [ "old-vm" ,"new-vm" , "present-vm" ]
+  
+}
+resource "google_compute_instance" "tf_vm" {
+    for_each = toset(var.list_vm)
+    name = each.key
+    zone = "us-central1-a"
+    machine_type = "e2-medium"
+    boot_disk {
+      initialize_params {
+        image = "debian-cloud/debian-12"
+
+      }
+    }
+    network_interface {
+      network = "default"
+      access_config {
+        
+      }
+    }
+}
+
+
+
+# -------------------------example for map ---------------------------------

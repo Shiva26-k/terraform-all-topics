@@ -1,0 +1,16 @@
+variable "subnetwork_name" {
+  type = string
+}
+
+variable "ip_cidr_range" {
+  type = string
+}
+
+variable "region" {
+    type = string
+}
+
+variable "vpc_id" {
+    type = string
+  
+}
